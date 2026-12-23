@@ -1,105 +1,53 @@
-# Frontend Dashboard Application
+# Store Dashboard
 
-A modern, responsive React dashboard application with authentication, product management, and real-time analytics.
+A responsive dashboard for a shop: sales charts, a product list with details and reviews, and a sign-in page. Products and sign-in come from the public [DummyJSON](https://dummyjson.com) API.
 
----
+**[Live demo](https://frontend-tassk.vercel.app)**. Choose **Continue as Guest** to look around without an account.
 
-## 1. Installation
+## What it does
 
-Clone the repository and install dependencies:
+- Dashboard with sales, transaction and product charts, an orders heatmap and a schedule
+- Product list as a grid or a table, with pages
+- Product page with details and reviews
+- Pages behind sign-in redirect to the login page
+- Light and dark theme
+
+## Built with
+
+React 19, TypeScript, Vite, React Router 7, React Bootstrap, ECharts and Recharts.
+
+## Run it locally
 
 ```bash
-git clone https://github.com/MINALOTFY10/frontend-task
+git clone https://github.com/MINALOTFY10/frontend-task.git
 cd frontend-task
 npm install
 ```
 
-### 1.1 Run Locally (Development)
-
-```bash
-npm run dev
-```
-
-The application will be available at http://localhost:5173
-
-> You can log in as a guest to test the application.
-
----
-
-## 2. Project Structure
-
-The `src/` directory is organized by feature for scalability and maintainability. **`components/`** holds reusable UI pieces grouped by domain (dashboard, products, shared). **`pages/`** contains full-page views (dashboard, login, products). **`services/`** centralizes all API communication and TypeScript types. **`hooks/`** encapsulates data-fetching logic. **`context/`** manages global auth and theme state. **`layout/`** provides the app shell, navigation, and route guards.
-
----
-
-## 3. Environment Configuration
-
-Create a `.env.local` file for development (optional):
+Create a `.env.local` file:
 
 ```env
 VITE_API_URL=https://dummyjson.com
 ```
 
-For Docker builds, the API URL is set in `docker-compose.yml`:
-
-```yaml
-args:
-  VITE_API_URL: https://dummyjson.com
+```bash
+npm run dev
 ```
 
----
+Open http://localhost:5173.
 
-## 4. Build & Deployment
-
-### 4.1 Build for Production
+### With Docker
 
 ```bash
-npm run build
+docker compose up --build
 ```
 
-### 4.2 Preview Production Build Locally
+Open http://localhost:8080.
 
-```bash
-npm run preview
-```
+## Where things are
 
-### 4.3 Deployment Options
-
-#### Option A: Vercel (Recommended for Serverless)
-
-1. Push your code to GitHub
-2. Visit [https://vercel.com](https://vercel.com)
-3. Click **New Project** and import your repository
-4. Select the **React** framework preset
-5. Set the environment variable: `VITE_API_URL=https://dummyjson.com`
-6. Click **Deploy**
-
-Or deploy via the Vercel CLI:
-
-```bash
-npm install -g vercel
-vercel
-```
-
-#### Option B: Docker (Recommended for Production Servers)
-
-Build and run with Docker Compose:
-
-```bash
-docker-compose up --build
-```
-
-The app will be available at **http://localhost:8080**
-
-**Common Docker commands:**
-
-```bash
-# Build and start
-docker-compose up --build
-
-# Stop containers
-docker-compose down
-
-# Check running containers
-docker-compose ps
-```
+- `src/pages`: dashboard, products, product details and login
+- `src/components`: charts, cards and tables, grouped by page
+- `src/hooks`: loading data for each part of the screen
+- `src/services`: calls to the API
+- `src/context`: sign-in and theme
